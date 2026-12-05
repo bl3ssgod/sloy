@@ -20,6 +20,10 @@ dialog::backdrop{background:#291b1c66}body:has(dialog[open]){overflow:hidden}dia
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px}.dismiss,.close{width:44px;height:44px;font-size:26px;color:var(--wine)}.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}fieldset{border:0;padding:0;margin:20px 0;min-width:0}.weights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.choice{position:relative;cursor:pointer}.choice input{position:absolute;opacity:0}.tile{display:grid;text-align:center;padding:15px 3px;border:1px solid var(--line);font-size:19px;border-radius:3px}.tile small{font-size:12px;margin-top:3px}.choice input:checked+.tile{border:1px solid #71805c;background:#e3e7d7}.review{display:flex;align-items:center;gap:13px;padding:13px 0;border-block:1px solid var(--line);margin:12px 0}.review img{height:56px;width:62px;object-fit:cover}.review strong{font-size:20px}.summary,.note,.formlabel small,dt{font-size:13px;color:var(--soft)}.formlabel{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}.formlabel small{font-weight:400}.formlabel small:before{content:" · "}form input,textarea{width:100%;display:block;min-width:0;min-height:43px;box-sizing:border-box;border:1px solid var(--line);border-radius:3px;background:#fffdf9;color:var(--ink);padding:8px 11px;scroll-margin-block:12px}textarea{resize:vertical}.alert{color:var(--wine);margin-top:8px}.note{margin:11px 0}dialog .primary{width:100%}.receipt{border-block:1px solid var(--line);margin:16px 0;padding:16px 0}.receipt h3,#orderContents h3{font-size:26px}.receipt dl{display:grid;grid-template-columns:auto 1fr;gap:8px 15px;margin-top:15px}dd{margin:0;text-align:right;overflow-wrap:anywhere;white-space:pre-line}.contactBox{display:flex;align-items:center;gap:15px;flex-wrap:wrap}.contactBox a{display:inline-flex;align-items:center}.aux p,#orderContents h3{margin:14px 0}#orderContents img{height:clamp(150px,48vw,300px)}#confirmation{margin-top:12px}
 @media(min-width:660px){header{padding-block:18px}.cover{display:grid;grid-template-columns:.9fr 1.2fr;align-items:center;margin-top:18px}.cover h1{font-size:clamp(38px,5vw,63px)}.hero{aspect-ratio:1.45}.collection h2{font-size:36px}.catalog{grid-template-columns:repeat(3,1fr);gap:18px}.flavour:last-child{display:grid;grid-template-columns:1fr;grid-column:auto;border:0;padding:0}.flavour:last-child .frame{grid-row:auto}.frame{aspect-ratio:1.42}.layout{display:grid;grid-template-columns:1.1fr 1fr;align-items:center}.photo{aspect-ratio:1.22}.config{padding:28px}.aux{max-width:680px;margin:auto}.checkout{justify-content:flex-end;gap:32px}}
 @media(max-width:659px){.photo{aspect-ratio:1.28}.config{padding-top:20px}}
+#shortcut{margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}
+#shortcut h3{font-size:26px;color:var(--wine)}
+#shortcut p{max-width:38ch}
+#shortcutMessage:empty{display:none}
 
 </style></head>
 <body><header><button class="brand" id="homeBrand" aria-label="Слой — на витрину"><i class="mark" aria-hidden="true"></i>Слой</button><span class="mast">Авторская кондитерская</span></header>
@@ -32,7 +36,12 @@ dialog::backdrop{background:#291b1c66}body:has(dialog[open]){overflow:hidden}dia
 <div class="config"><p class="rate"></p><h2 id="productTitle" tabindex="-1"></h2><p class="description"></p><button class="row" id="pickWeight" aria-haspopup="dialog"><span>Вес торта</span><strong id="chosenKg"></strong><span aria-hidden="true">›</span></button></div></div>
 <div class="checkout"><div class="estimate"><small>Предварительно</small><strong id="total" aria-live="polite"></strong></div><button class="primary" id="begin">Оформить заказ <span aria-hidden="true">→</span></button></div></section>
 <section id="order" class="aux" hidden><h2>Ваш заказ</h2><div id="orderContents"></div></section>
-<section id="contacts" class="aux" hidden><h2>Связь с мастером</h2><div class="contactBox" id="contactActions"></div><p>Чтобы обсудить надпись или оформление торта, добавьте пожелания при заказе.</p><button class="link" id="contactOrder">Перейти к заказу →</button></section>
+<section id="contacts" class="aux" hidden><h2>Связь с мастером</h2><div class="contactBox" id="contactActions"></div><p>Чтобы обсудить надпись или оформление торта, добавьте пожелания при заказе.</p><button class="link" id="contactOrder">Перейти к заказу →</button><section id="shortcut" aria-labelledby="shortcutTitle" hidden>
+<h3 id="shortcutTitle">Любимые торты всегда под рукой</h3>
+<p>Добавьте приложение на экран телефона, чтобы оформлять заказы ещё быстрее.</p>
+<button type="button" class="primary" id="addShortcut">Добавить на главный экран</button>
+<p id="shortcutMessage" role="status"></p>
+</section></section>
 </main><nav aria-label="Основная навигация"><button type="button" data-tab="shop"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l2-6h14l2 6M4 13v7h16v-7M3 11c0 3 4 3 4 0 0 3 5 3 5 0 0 3 5 3 5 0 0 3 4 3 4 0M9 20v-5h6v5"/></svg><span>Витрина</span></button><button type="button" data-tab="order"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l1 13H4L5 8zm4 1V6a3 3 0 0 1 6 0v3"/></svg><span>Заказ</span></button><button type="button" data-tab="contacts"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 1-8 8H8l-5 2 1.6-5A8 8 0 1 1 20 11zM8 11h.1m3.9 0h.1m3.9 0h.1"/></svg><span>Контакты</span></button></nav>
 <dialog id="weightSheet" aria-labelledby="weightTitle"><div class="top"><h2 id="weightTitle">Выберите вес</h2><button class="dismiss" aria-label="Закрыть">×</button></div><fieldset><legend class="sr">Вес торта</legend><div class="weights" id="weights"></div></fieldset><button class="primary" id="applyKg">Готово</button></dialog>
 <dialog id="entry" aria-labelledby="entryTitle"><div class="top"><h2 id="entryTitle">Оформление</h2><button class="close" type="button" aria-label="Закрыть форму">×</button></div><div class="review"><img id="reviewImg" alt=""><div><strong id="reviewTitle"></strong><p class="summary"></p></div></div>
@@ -174,6 +183,44 @@ show('shop');
 
 const viewport=window.visualViewport;
 viewport?.addEventListener('resize',()=>document.documentElement.style.setProperty('--visible-height',viewport.height+'px'));
+function setupHomeShortcut(webApp) {
+ if (!webApp.isVersionAtLeast('8.0') ||
+     typeof webApp.checkHomeScreenStatus !== 'function' ||
+     typeof webApp.addToHomeScreen !== 'function') return;
+
+ const offer = $('#shortcut');
+ const button = $('#addShortcut');
+ const message = $('#shortcutMessage');
+ let added = false;
+ function refresh() {
+  webApp.checkHomeScreenStatus(status => {
+   if (status === 'added') added = true;
+   offer.hidden = added || !['missed', 'unknown'].includes(status);
+  });
+ }
+ function handleFailure() {
+  if (added) return;
+  message.textContent = 'Не удалось добавить ярлык. Попробуйте ещё раз.';
+  refresh();
+ }
+
+ webApp.onEvent('homeScreenAdded', () => {
+  added = true;
+  offer.hidden = true;
+ });
+ webApp.onEvent('homeScreenFailed', handleFailure);
+ webApp.onEvent('activated', refresh);
+ button.onclick = () => {
+  message.textContent = '';
+  try {
+   webApp.addToHomeScreen();
+  } catch {
+   handleFailure();
+  }
+ };
+ refresh();
+}
+
 if(location.protocol==='https:'){
  const sdk=document.createElement('script');
  sdk.src='https://telegram.org/js/telegram-web-app.js?62';
@@ -181,11 +228,8 @@ if(location.protocol==='https:'){
   const webApp=window.Telegram?.WebApp;
   if(!webApp||webApp.platform==='unknown'||!webApp.isVersionAtLeast('6.1'))return;
   tg=webApp;tg.ready();tg.expand();tg.BackButton.onClick(goBack);syncBack();
-  if(tg.isVersionAtLeast('8.0')){
-   tg.checkHomeScreenStatus(status=>{$('#install').hidden=!['missed','unknown'].includes(status)});
-   tg.onEvent('homeScreenAdded',()=>{$('#install').hidden=true});
-   $('#install').onclick=()=>tg.addToHomeScreen();
-  }
+  $('#install').hidden=true;
+  setupHomeShortcut(tg);
  };
  document.head.append(sdk);
 }
@@ -203,12 +247,8 @@ if(location.protocol!=='file:'){
  const manifest=document.createElement('link');manifest.rel='manifest';manifest.href='cake-assets/manifest.webmanifest';document.head.append(manifest);
 }
 let installEvent;
-if(tg?.isVersionAtLeast('8.0')){
- tg.checkHomeScreenStatus(status=>{$('#install').hidden=!['missed','unknown'].includes(status)});
- tg.onEvent('homeScreenAdded',()=>{$('#install').hidden=true});
- $('#install').onclick=()=>tg.addToHomeScreen();
-}else if(!tg){
- window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installEvent=event;$('#install').hidden=false});
+{
+ window.addEventListener('beforeinstallprompt',event=>{if(tg)return;event.preventDefault();installEvent=event;$('#install').hidden=false});
  $('#install').onclick=async()=>{if(!installEvent)return;const event=installEvent;installEvent=null;$('#install').hidden=true;await event.prompt()};
 }
 function future(days){
