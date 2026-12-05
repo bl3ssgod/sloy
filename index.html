@@ -255,7 +255,7 @@ function future(days){
  const d=new Date();d.setDate(d.getDate()+days);
  return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
 }
-if(live){$('#sample').remove();$('#sendNote').textContent='Кондитер свяжется с вами для подтверждения.'}
+if(live){$('#contact').required=false;$('#sample').remove();$('#sendNote').textContent='Кондитер свяжется с вами для подтверждения.'}
 else $('#sample').onclick=()=>{$('#day').value=future(7);$('#customer').value='Анна';$('#contact').value='@cake_demo';$('#customer').setCustomValidity('');$('#contact').setCustomValidity('');$('#send').focus()};
 $('#begin').onclick=()=>{
  const {item,kg,total}=selection();$('#reviewImg').src=item.image;$('#reviewTitle').textContent=item.name;$('.summary').textContent=weight(kg)+' · '+money(total);
@@ -270,7 +270,7 @@ form.onsubmit=async e=>{
  const name=$('#customer').value.trim(),contact=$('#contact').value.trim();
  $('#day').min=future(1);
  $('#customer').setCustomValidity(name?'':'Укажите имя.');
- const valid=/^@[A-Za-z0-9_]{5,32}$/.test(contact)||(/^\+?[\d ()-]+$/.test(contact)&&/^\d{10,15}$/.test(contact.replace(/\D/g,'')));
+ const valid=(live&&!contact)||/^@[A-Za-z0-9_]{5,32}$/.test(contact)||(/^\+?[\d ()-]+$/.test(contact)&&/^\d{10,15}$/.test(contact.replace(/\D/g,'')));
  $('#contact').setCustomValidity(valid?'':'Укажите телефон из 10–15 цифр или Telegram в формате @username.');
  if(!form.reportValidity())return;
  const {flavour,kg,item,total}=selection(),date=$('#day').value;
@@ -282,9 +282,19 @@ form.onsubmit=async e=>{
   if(live){
    const signature=JSON.stringify(body);
    if(lastPayload!==signature||!orderKey){orderKey=crypto.randomUUID();lastPayload=signature}
-   const r=await fetch('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,key:orderKey})});
-   if(!r.ok)throw Error(r.status===429?'Слишком много попыток. Попробуйте позже.':'Не удалось принять заявку. Проверьте данные и повторите.');
-   id=(await r.json()).id;
+   if(!tg?.initData)throw Error('Для отправки откройте «Слой» в Telegram.');
+   const payload=JSON.stringify({...body,key:orderKey,init_data:tg.initData});
+   for(let attempt=0;attempt<15;attempt++){
+    const r=await fetch('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:payload});
+    if(r.status===202){
+     await new Promise(resolve=>setTimeout(resolve,2000));
+     continue;
+    }
+    if(!r.ok)throw Error(r.status===401?'Откройте «Слой» в Telegram заново.':r.status===429?'Слишком много попыток. Попробуйте позже.':'Не удалось принять заявку. Проверьте данные и повторите.');
+    id=(await r.json()).id;
+    break;
+   }
+   if(id==='')throw Error('Telegram пока не подтвердил отправку. Нажмите «Отправить заявку» ещё раз, чтобы проверить статус.');
    if(!Number.isInteger(id)||id<1)throw Error('Сервер не подтвердил приём заявки. Повторите отправку.');
   }
   $('#successTitle').textContent=live?'Заявка принята':'Демо-заявка готова';
