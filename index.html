@@ -63,6 +63,25 @@ const $=s=>document.querySelector(s);
 const money=n=>n.toLocaleString('ru-RU')+' ₽';
 const weight=n=>n.toLocaleString('ru-RU')+' кг';
 const live=document.querySelector('meta[name="order-service"]')?.content==='live';
+const orderOrigin=document.querySelector('meta[name="order-origin"]')?.content||'';
+let warming;
+async function waitForOrderService(){
+ if(!warming){
+  warming=(async()=>{
+   const expires=Date.now()+95000;
+   while(Date.now()<expires){
+    try{
+     const response=await fetch(orderOrigin+'/healthz',{cache:'no-store',signal:AbortSignal.timeout(8000)});
+     if(response.ok && (await response.json()).ready===true)return;
+    }catch{}
+    await new Promise(resolve=>setTimeout(resolve,2000));
+   }
+   throw Error('Сервис заказов ещё запускается. Попробуйте отправить заявку снова.');
+  })().finally(()=>{warming=null});
+ }
+ return warming;
+}
+if(live && orderOrigin)waitForOrderService().catch(()=>{});
 const entry=$('#entry'),success=$('#success'),form=$('form');
 function option(parent,group,value,title){
  const label=document.createElement('label');
@@ -283,9 +302,14 @@ form.onsubmit=async e=>{
    const signature=JSON.stringify(body);
    if(lastPayload!==signature||!orderKey){orderKey=crypto.randomUUID();lastPayload=signature}
    if(!tg?.initData)throw Error('Для отправки откройте «Слой» в Telegram.');
+   if(orderOrigin){
+    $('#send').textContent='Подключаемся…';
+    await waitForOrderService();
+   }
+   $('#send').textContent='Отправляем заявку…';
    const payload=JSON.stringify({...body,key:orderKey,init_data:tg.initData});
    for(let attempt=0;attempt<15;attempt++){
-    const r=await fetch('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:payload});
+    const r=await fetch(orderOrigin+'/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:payload});
     if(r.status===202){
      await new Promise(resolve=>setTimeout(resolve,2000));
      continue;
@@ -306,7 +330,7 @@ form.onsubmit=async e=>{
   }
   entry.close();success.showModal();syncBack();if(live)tg?.HapticFeedback?.notificationOccurred('success');$('#successTitle').focus();orderKey='';form.reset();
  }catch(error){$('.alert').textContent=error instanceof TypeError?'Нет связи с сервером. Повторите отправку.':error.message}
- finally{busy=false;$('#send').disabled=false;$('.close').disabled=false}
+ finally{$('#send').textContent='Отправить заявку';busy=false;$('#send').disabled=false;$('.close').disabled=false}
 };
 $('#done').onclick=()=>success.close();
 entry.onclose=syncBack;
