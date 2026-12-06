@@ -25,6 +25,11 @@ dialog::backdrop{background:#291b1c66}body:has(dialog[open]){overflow:hidden}dia
 #shortcut p{max-width:38ch}
 #shortcutMessage:empty{display:none}
 
+
+.historyCard{display:grid;grid-template-columns:78px minmax(0,1fr);gap:14px;padding:17px 0;border-bottom:1px solid var(--line);align-items:start}
+.historyCard img{width:78px;height:86px;object-fit:cover}.historyCard h3{font-size:23px;margin:6px 0}
+.historyCard .orderMeta,.aux #orderHistory p{margin:4px 0}.orderMeta{font-size:14px}
+.orderStatus{font-size:13px;font-weight:600;color:var(--wine)}.historyActions{margin-top:20px}
 </style></head>
 <body><header><button class="brand" id="homeBrand" aria-label="Слой — на витрину"><i class="mark" aria-hidden="true"></i>Слой</button><span class="mast">Авторская кондитерская</span></header>
 <main><section id="shop">
@@ -35,14 +40,14 @@ dialog::backdrop{background:#291b1c66}body:has(dialog[open]){overflow:hidden}dia
 <section id="product" hidden><button class="link" id="back">← В коллекцию</button><div class="layout"><figure class="photo"><img id="photo" alt=""></figure>
 <div class="config"><p class="rate"></p><h2 id="productTitle" tabindex="-1"></h2><p class="description"></p><button class="row" id="pickWeight" aria-haspopup="dialog"><span>Вес торта</span><strong id="chosenKg"></strong><span aria-hidden="true">›</span></button></div></div>
 <div class="checkout"><div class="estimate"><small>Предварительно</small><strong id="total" aria-live="polite"></strong></div><button class="primary" id="begin">Оформить заказ <span aria-hidden="true">→</span></button></div></section>
-<section id="order" class="aux" hidden><h2>Ваш заказ</h2><div id="orderContents"></div></section>
+<section id="order" class="aux" hidden><h2>Мои заказы</h2><div id="orderContents"></div><div id="orderHistory" aria-live="polite"></div><div class="historyActions" id="historyActions" hidden><div class="contactBox"></div><button class="primary" type="button" id="anotherCake">Заказать ещё торт</button></div></section>
 <section id="contacts" class="aux" hidden><h2>Связь с мастером</h2><div class="contactBox" id="contactActions"></div><p>Чтобы обсудить надпись или оформление торта, добавьте пожелания при заказе.</p><button class="link" id="contactOrder">Перейти к заказу →</button><section id="shortcut" aria-labelledby="shortcutTitle" hidden>
 <h3 id="shortcutTitle">Любимые торты всегда под рукой</h3>
 <p>Добавьте приложение на экран телефона, чтобы оформлять заказы ещё быстрее.</p>
 <button type="button" class="primary" id="addShortcut">Добавить на главный экран</button>
 <p id="shortcutMessage" role="status"></p>
 </section></section>
-</main><nav aria-label="Основная навигация"><button type="button" data-tab="shop"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l2-6h14l2 6M4 13v7h16v-7M3 11c0 3 4 3 4 0 0 3 5 3 5 0 0 3 5 3 5 0 0 3 4 3 4 0M9 20v-5h6v5"/></svg><span>Витрина</span></button><button type="button" data-tab="order"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l1 13H4L5 8zm4 1V6a3 3 0 0 1 6 0v3"/></svg><span>Заказ</span></button><button type="button" data-tab="contacts"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 1-8 8H8l-5 2 1.6-5A8 8 0 1 1 20 11zM8 11h.1m3.9 0h.1m3.9 0h.1"/></svg><span>Контакты</span></button></nav>
+</main><nav aria-label="Основная навигация"><button type="button" data-tab="shop"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l2-6h14l2 6M4 13v7h16v-7M3 11c0 3 4 3 4 0 0 3 5 3 5 0 0 3 5 3 5 0 0 3 4 3 4 0M9 20v-5h6v5"/></svg><span>Витрина</span></button><button type="button" data-tab="order"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l1 13H4L5 8zm4 1V6a3 3 0 0 1 6 0v3"/></svg><span>Заказы</span></button><button type="button" data-tab="contacts"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 1-8 8H8l-5 2 1.6-5A8 8 0 1 1 20 11zM8 11h.1m3.9 0h.1m3.9 0h.1"/></svg><span>Контакты</span></button></nav>
 <dialog id="weightSheet" aria-labelledby="weightTitle"><div class="top"><h2 id="weightTitle">Выберите вес</h2><button class="dismiss" aria-label="Закрыть">×</button></div><fieldset><legend class="sr">Вес торта</legend><div class="weights" id="weights"></div></fieldset><button class="primary" id="applyKg">Готово</button></dialog>
 <dialog id="entry" aria-labelledby="entryTitle"><div class="top"><h2 id="entryTitle">Оформление</h2><button class="close" type="button" aria-label="Закрыть форму">×</button></div><div class="review"><img id="reviewImg" alt=""><div><strong id="reviewTitle"></strong><p class="summary"></p></div></div>
 <form autocomplete="off"><button type="button" class="link" id="sample">Подставить тестовые данные</button>
@@ -51,7 +56,7 @@ dialog::backdrop{background:#291b1c66}body:has(dialog[open]){overflow:hidden}dia
 <label class="formlabel" for="contact">Телефон или Telegram</label><input id="contact" placeholder="+7 999 123-45-67 или @username" maxlength="40" required>
 <label class="formlabel" for="wishes">Пожелания <small>необязательно</small></label><textarea id="wishes" rows="2" maxlength="500" placeholder="Надпись, декор или другие пожелания"></textarea>
 <p class="alert" role="alert"></p><p class="note" id="sendNote">Демо-режим. Заявка останется на этом устройстве.</p><button class="primary" id="send">Отправить заявку</button></form></dialog>
-<dialog id="success" aria-labelledby="successTitle"><h2 id="successTitle" tabindex="-1"></h2><p id="confirmation" hidden>Мастер свяжется с вами для подтверждения даты и цены.</p><div class="receipt"><h3></h3><dl></dl></div><div class="afterContact contactBox"></div><button class="primary" id="done">Готово</button></dialog>
+<dialog id="success" aria-labelledby="successTitle"><h2 id="successTitle" tabindex="-1"></h2><p id="confirmation" hidden>Кондитер свяжется с вами для подтверждения заказа и обсуждения деталей.</p><div class="receipt"><h3></h3><dl></dl></div><div class="afterContact contactBox"></div><button class="primary" id="done">Готово</button></dialog>
 <script id="master-settings" type="application/json">{"name":"","telegram":"","phone":""}</script>
 <script>
 const menu=[
@@ -130,7 +135,8 @@ function bask(){
   img.src=item.image;img.alt=item.name;title.textContent=item.name;meta.textContent=[weight(draft.kg),money(item.price*draft.kg),draft.date?.split('-').reverse().join('.')].filter(Boolean).join(' · ');
   area.append(img,title,meta);button.textContent='Продолжить заказ';button.onclick=()=>openProduct(draft.flavour,draft.kg,true);
  }else{
-  const p=document.createElement('p');p.textContent='Выберите начинку для вашего торта.';area.append(p);
+  if(live)return;
+  const p=document.createElement('p');p.textContent='Здесь появятся ваши заявки.';area.append(p);
   button.textContent='Выбрать торт';button.onclick=toCatalog;
  }
  area.append(button);
@@ -153,7 +159,7 @@ function show(next){
  for(const id of ['shop','product','order','contacts'])$('#'+id).hidden=id!==next;
  document.body.dataset.screen=next;
  document.querySelectorAll('nav button').forEach(b=>{if(b.dataset.tab===(next==='product'?'order':next))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
- if(next==='order')bask();
+ if(next==='order'){bask();loadHistory()}
  if(next==='product')render();
  if(next==='shop')updateRepeat();
  window.scrollTo(0,next==='shop'?shopScroll:0);syncBack();
@@ -249,17 +255,82 @@ if(location.protocol==='https:'){
   tg=webApp;tg.ready();tg.expand();tg.BackButton.onClick(goBack);syncBack();
   $('#install').hidden=true;
   setupHomeShortcut(tg);
+  if(screen==='order')loadHistory();
  };
  document.head.append(sdk);
 }
+
+
+let recentOrder;
+let historyRequest=0;
+function renderHistory(orders){
+ const container=$('#orderHistory');
+ container.replaceChildren();
+ $('#historyActions').hidden=!orders.length;
+ if(!orders.length){
+  const empty=document.createElement('p');
+  empty.textContent='У вас пока нет заказов.';
+  const shop=document.createElement('button');
+  shop.className='link';shop.textContent='Перейти в витрину →';shop.onclick=toCatalog;
+  container.append(empty,shop);
+ }
+ for(const order of orders){
+  const item=menu[order.flavour];
+  const card=document.createElement('article');
+  card.className='historyCard';
+  const picture=document.createElement('img');
+  picture.src=item.image;picture.alt='';picture.loading='lazy';
+  const info=document.createElement('div');
+  const status=document.createElement('span');
+  status.className='orderStatus';status.textContent='№ '+order.id+' · Ожидает подтверждения';
+  const name=document.createElement('h3');
+  name.textContent=item.name;
+  const details=document.createElement('p');
+  details.className='orderMeta';
+  details.textContent=weight(order.kg)+' · '+order.date.split('-').reverse().join('.');
+  const cost=document.createElement('p');
+  cost.className='orderMeta';cost.textContent='Предварительно '+money(order.total);
+  info.append(status,name,details,cost);card.append(picture,info);container.append(card);
+ }
+}
+async function loadHistory(){
+ if(!live)return;
+ const request=++historyRequest;
+ const container=$('#orderHistory');
+ if(recentOrder)renderHistory([recentOrder]);
+ else container.textContent='Загружаем заказы…';
+ if(!tg?.initData){container.textContent='Откройте «Слой» в Telegram, чтобы увидеть свои заказы.';return}
+ try{
+  if(orderOrigin)await waitForOrderService();
+  const response=await fetch(orderOrigin+'/api/orders/history',{
+   method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({init_data:tg.initData}),signal:AbortSignal.timeout(15000)
+  });
+  if(!response.ok)throw Error(response.status===401?'Откройте «Слой» в Telegram заново.':'Историю пока не удалось загрузить.');
+  const {orders}=await response.json();
+  if(request===historyRequest){
+   if(recentOrder&&!orders.some(order=>order.id===recentOrder.id))orders.unshift(recentOrder);
+   renderHistory(orders);
+  }
+ }catch(error){
+  if(request!==historyRequest)return;
+  if(!recentOrder)container.replaceChildren();
+  const note=document.createElement('p');
+  note.textContent=error instanceof TypeError?'Историю пока не удалось загрузить.':error.message;
+  const retry=document.createElement('button');
+  retry.className='link';retry.textContent='Повторить';retry.onclick=loadHistory;
+  container.append(note,retry);
+ }
+}
+$('#anotherCake').onclick=toCatalog;
 
 const master=JSON.parse($('#master-settings').textContent);
 function masterContacts(box){
  const user=(master.telegram||'').trim().replace(/^@/,'');
  const phone=(master.phone||'').replace(/[ ()-]/g,'');
  function link(text,href){const a=document.createElement('a');a.textContent=text;a.href=href;if(href.startsWith('https://t.me/'))a.onclick=event=>{if(tg){event.preventDefault();tg.openTelegramLink(href)}};box.append(a)}
- if(/^[a-zA-Z0-9_]{5,32}$/.test(user))link('Написать мастеру','https://t.me/'+user);
- if(/^\+?\d{10,15}$/.test(phone))link('Позвонить','tel:'+phone);
+ if(/^[a-zA-Z0-9_]{5,32}$/.test(user))link(box.closest('#historyActions')?'Связаться с кондитером':'Написать мастеру','https://t.me/'+user);
+ if(/^\+?\d{10,15}$/.test(phone))link(box.closest('#historyActions')&&!box.childElementCount?'Связаться с кондитером':'Позвонить','tel:'+phone);
 }
 document.querySelectorAll('.contactBox').forEach(masterContacts);if(master.name && $('#contactActions').childElementCount){const p=document.createElement('p');p.textContent=master.name;$('#contactActions').prepend(p)}
 if(location.protocol!=='file:'){
@@ -321,18 +392,20 @@ form.onsubmit=async e=>{
    if(id==='')throw Error('Telegram пока не подтвердил отправку. Нажмите «Отправить заявку» ещё раз, чтобы проверить статус.');
    if(!Number.isInteger(id)||id<1)throw Error('Сервер не подтвердил приём заявки. Повторите отправку.');
   }
-  $('#successTitle').textContent=live?'Заявка принята':'Демо-заявка готова';
+  $('#successTitle').textContent=live?'Заявка отправлена!':'Демо-заявка готова';
   $('.receipt h3').textContent=live?'Предзаказ № '+id:'Так кондитер увидит заявку';
   $('#confirmation').hidden=!live;remember();clearDraft();
   const list=$('.receipt dl');list.replaceChildren();
   for(const [label,value] of [['Вкус',item.name],['Вес',weight(kg)],['Дата',date.split('-').reverse().join('.')],['Сумма',money(total)],['Клиент',name],['Контакт',contact],...(wishes?[['Пожелания',wishes]]:[])]){
    const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=value;list.append(dt,dd);
   }
+  if(live)recentOrder={id,flavour,kg,date,total};
   entry.close();success.showModal();syncBack();if(live)tg?.HapticFeedback?.notificationOccurred('success');$('#successTitle').focus();orderKey='';form.reset();
  }catch(error){$('.alert').textContent=error instanceof TypeError?'Нет связи с сервером. Повторите отправку.':error.message}
  finally{$('#send').textContent='Отправить заявку';busy=false;$('#send').disabled=false;$('.close').disabled=false}
 };
 $('#done').onclick=()=>success.close();
+if(live)$('#done').textContent='Мои заказы';
 entry.onclose=syncBack;
-success.onclose=()=>{navigate('shop',true)};
+success.onclose=()=>{navigate(live?'order':'shop',true)};
 </script></body></html>
